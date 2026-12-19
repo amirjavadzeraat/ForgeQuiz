@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block title %}{{ 'ساخت حساب' if mode=='register' else 'ورود' }} — ForgeQuiz{% endblock %}
+{% block content %}<section class="auth-wrap"><div class="auth-card"><div class="auth-symbol">ϟ</div><div class="eyebrow">به دنیای رقابت خوش اومدی</div><h1>{{ 'حساب جدید بساز' if mode=='register' else 'خوش برگشتی!' }}</h1><p>{{ 'چند قدم تا شروع چالش‌ها فاصله داری.' if mode=='register' else 'وارد شو و مسیر پیشرفتت رو ادامه بده.' }}</p>
+<form method="post" class="form-stack">
+{% if mode=='register' %}<label>نام کاربری<input name="username" minlength="3" maxlength="30" required placeholder="مثلاً armin_01"></label><label>ایمیل<input type="email" name="email" required placeholder="you@example.com"></label>{% else %}<label>نام کاربری یا ایمیل<input name="identity" required placeholder="نام کاربری یا ایمیل"></label>{% endif %}
+<label>رمز عبور<input type="password" name="password" minlength="8" required placeholder="حداقل ۸ کاراکتر"></label>
+<button class="btn btn-primary btn-large full" type="submit">{{ 'ساخت حساب' if mode=='register' else 'ورود به حساب' }} <span>←</span></button></form>
+<div class="auth-switch">{% if mode=='register' %}قبلاً حساب ساختی؟ <a href="{{ url_for('login') }}">وارد شو</a>{% else %}هنوز عضو نیستی؟ <a href="{{ url_for('register') }}">ثبت‌نام کن</a>{% endif %}</div></div></section>{% endblock %}

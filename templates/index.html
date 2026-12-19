@@ -1,0 +1,22 @@
+{% extends "base.html" %}{% block title %}ForgeQuiz — بازیِ یادگیری{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="hero-copy"><div class="eyebrow"><span class="pulse"></span> نسل تازه‌ی آزمون‌های آنلاین</div>
+    <h1>دانشت رو به<br><span class="gradient-text">چالش بکش.</span></h1>
+    <p class="hero-sub">آزمون بساز، با دیگران رقابت کن و هر روز یک قدم جلوتر برو. تجربه‌ای سریع، ساده و هیجان‌انگیز.</p>
+    <div class="hero-buttons"><a class="btn btn-primary btn-large" href="{{ url_for('create_quiz') if current_user.is_authenticated else url_for('register') }}">ساخت اولین آزمون <span>←</span></a><a class="btn btn-outline btn-large" href="#explore">کشف آزمون‌ها</a></div>
+    <div class="hero-stats"><div><strong>{{ quiz_count }}</strong><small>آزمون ساخته‌شده</small></div><i></i><div><strong>{{ user_count }}</strong><small>عضو ForgeQuiz</small></div></div>
+  </div>
+  <div class="hero-visual">
+    <div class="visual-glow"></div><div class="mock-window">
+      <div class="mock-top"><span class="dots">● ● ●</span><span>داشبورد رقابت</span><span class="live-pill">LIVE</span></div>
+      <div class="mock-content"><div class="mock-side"><b class="mini-brand">ϟ ForgeQuiz</b><span class="selected">▦　نمای کلی</span><span>◈　آزمون‌ها</span><span>♛　رتبه‌بندی</span><span>⚙　تنظیمات</span></div>
+        <div class="mock-main"><div class="mock-heading">سلام، آماده‌ای؟ <span>✦</span></div><div class="mock-cards"><div><small>امتیاز کل</small><b>۲٬۴۸۰</b><em>↗ ۱۲٪</em></div><div><small>آزمون‌ها</small><b>۱۸</b><em>+۳ جدید</em></div></div><div class="mock-label">فعال‌ترین رقابت‌ها</div><div class="mock-row"><span class="mock-icon">✦</span><span>چالش دانش عمومی</span><b>۱۲ سؤال</b></div><div class="mock-row"><span class="mock-icon pink">⌘</span><span>دنیای برنامه‌نویسی</span><b>۸ سؤال</b></div><div class="mock-row"><span class="mock-icon blue">◉</span><span>منطق و ریاضی</span><b>۱۰ سؤال</b></div></div>
+      </div>
+    </div><div class="float-badge badge-top">✧ امتیاز جدید +۱۲۰</div><div class="float-badge badge-bottom"><span>♛</span><div><b>رتبه‌ات بهتر شد!</b><small>در مسیر پیشرفت هستی</small></div></div>
+  </div>
+</section>
+<section class="feature-strip"><div><span>✦</span><b>ساخت آزمون آسان</b><small>سؤالات خودت رو بساز</small></div><div><span>◈</span><b>رقابت دوستانه</b><small>امتیاز جمع کن و رشد کن</small></div><div><span>⌁</span><b>نتایج فوری</b><small>عملکردت رو ببین</small></div></section>
+<section id="explore" class="section"><div class="section-head"><div><div class="eyebrow">برای شروع آماده‌ای؟</div><h2>آزمون‌های <span class="gradient-text">تازه</span></h2><p>یک چالش انتخاب کن و مهارتت رو محک بزن.</p></div><a class="text-link" href="{{ url_for('leaderboard') }}">مشاهده رتبه‌بندی ←</a></div>
+<div class="quiz-grid">{% for quiz in quizzes %}<a class="quiz-card" href="{{ url_for('quiz_detail', quiz_id=quiz.id) }}"><div class="card-top"><span class="quiz-symbol">{{ '⌘' if loop.index % 3 == 0 else ('✦' if loop.index % 3 == 1 else '◈') }}</span><span class="tag">{{ quiz.category }}</span></div><h3>{{ quiz.title }}</h3><p>{{ quiz.description or 'یک آزمون جذاب برای به چالش کشیدن دانسته‌هایت.' }}</p><div class="card-foot"><span>{{ quiz.questions|length }} سؤال</span><span>شروع چالش <b>←</b></span></div></a>{% else %}<div class="empty-state"><span>✧</span><h3>هنوز آزمونی ساخته نشده</h3><p>اولین نفری باش که یک چالش می‌سازه.</p><a class="btn btn-primary" href="{{ url_for('create_quiz') if current_user.is_authenticated else url_for('register') }}">ساخت آزمون</a></div>{% endfor %}</div></section>
+{% endblock %}
